@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>СЕКТОР-07 · АРХИВ ОСОБОГО ДОСТУПА</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='8' width='16' height='16' rx='3' transform='rotate(45 16 16)' fill='%23ff4a1c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;500;600&family=Pixelify+Sans:wght@500;600&family=Press+Start+2P&family=IBM+Plex+Mono:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=3">
+<link rel="stylesheet" href="css/search.css?v=3">
+<link rel="stylesheet" href="css/admin.css?v=3">
+<link rel="stylesheet" href="css/showcase.css?v=21">
+<link rel="stylesheet" href="css/effects.css?v=3">
+<link rel="stylesheet" href="css/dino.css?v=5">
+<link rel="stylesheet" href="css/secret.css?v=2">
+</head>
+<body>
+<main>
+<header class="svc-head" aria-hidden="true"><span>УПРАВЛЕНИЕ СПЕЦИАЛЬНЫХ АРХИВОВ</span><span>ТЕРМИНАЛ 07-К</span><span><i></i>КАНАЛ ЗАЩИЩЁН</span></header>
+<a class="mark" href="https://t.me/+_VnYI-ihNvIwZWZi" target="_blank" rel="noopener noreferrer" aria-label="Открыть Telegram"></a>
+<div id="side">
+<section id="showcase" aria-label="Записи сайта">
+<div class="showcase-head">ДЕЛА В АРХИВЕ</div>
+<div id="showcase-grid" class="showcase-grid"></div>
+</section>
+<section id="characters" aria-label="Персонажи">
+<div class="showcase-head">ОБЪЕКТЫ НАБЛЮДЕНИЯ</div>
+<div id="characters-grid" class="characters-grid"></div>
+</section>
+</div>
+<section id="person-detail" class="person-detail" aria-live="polite" hidden>
+<button type="button" class="ghost person-back" id="person-back">← К СПИСКУ ДЕЛ</button>
+<article class="person-detail-card">
+<div class="person-detail-photo" id="person-detail-photo"></div>
+<div class="person-detail-copy">
+<div class="showcase-head">ДЕЛО / ОСОБАЯ ПАПКА</div>
+<h1 id="person-detail-title"></h1>
+<p id="person-detail-text"></p>
+</div>
+</article>
+</section>
+<section id="character-scene" class="scene" aria-live="polite" hidden>
+<div id="scene-bg" class="scene-bg" hidden></div>
+<img id="scene-stage" class="scene-stage" alt="" draggable="false" hidden>
+<button type="button" class="ghost scene-back" id="scene-back">← ЗАКРЫТЬ ДЕЛО</button>
+<button type="button" class="ghost scene-sound" id="scene-sound" aria-pressed="false" hidden>КАНАЛ: ВЫКЛ</button>
+<div class="scene-figure">
+<div id="scene-photo" class="scene-photo"></div>
+<div id="scene-name" class="scene-name"></div>
+</div>
+<div class="scene-talk">
+<div id="scene-bubble" class="scene-bubble">
+<div id="scene-who" class="scene-who" hidden></div>
+<p id="scene-answer"></p>
+</div>
+<div class="scene-questions">
+<div class="showcase-head">ПРОТОКОЛ ОПРОСА</div>
+<div id="scene-qlist" class="scene-qlist"></div>
+</div>
+</div>
+</section>
+<form class="s" id="f" autocomplete="off">
+<input id="q" type="search" placeholder="Кодовое слово или номер дела" aria-label="Запрос">
+<button class="go" id="go" type="submit">ЗАПРОС</button>
+</form>
+<div id="out" aria-live="polite"></div>
+<div id="gate">
+<button type="button" class="ghost" id="gopen">СЛУЖЕБНЫЙ ДОСТУП</button>
+<form id="gform" autocomplete="off">
+<input type="password" id="gpw" placeholder="КОД ДОСТУПА" aria-label="Пароль администратора" autocomplete="off">
+<button class="go" id="gbtn" type="submit">ПОДТВЕРДИТЬ</button>
+</form>
+<div id="gmsg" aria-live="polite"></div>
+</div>
+<section id="admin">
+<div class="ahead"><h2>ПУЛЬТ ДЕЖУРНОГО</h2><button class="ghost" id="logout" type="button">ЗАВЕРШИТЬ СЕАНС</button></div>
+<div id="stats" class="stats"></div>
+
+<nav class="admin-tabs" aria-label="Разделы админ-панели" role="tablist">
+<button class="admin-tab active" type="button" role="tab" aria-selected="true" aria-controls="admin-tab-cards" data-admin-tab="cards">ДЕЛА</button>
+<button class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-tab-files" data-admin-tab="files">ЗАГРУЗКА УЛИК</button>
+<button class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-tab-check" data-admin-tab="check">ПРОВЕРКА ДЕЛА</button>
+<button class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-tab-security" data-admin-tab="security">КОДЫ ДОСТУПА</button>
+<button class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-tab-game" data-admin-tab="game">ПОЛИГОН</button>
+</nav>
+
+<div class="admin-tab-panel active" id="admin-tab-cards" role="tabpanel">
+<div class="blk">
+<h3>ДЕЛА НА ГЛАВНОЙ</h3>
+<p>Редактируйте четыре карточки архива и восемь карточек персонажей: фотографию, заголовок и текст. Изменения можно сохранить в этом браузере для предпросмотра или скачать cards.json и заменить им файл в репозитории, чтобы обновление увидели все посетители.</p>
+<div id="showcase-editors" class="showcase-editors"></div>
+<div class="row"><button class="ghost" id="showcase-save" type="button">Сохранить в браузере</button><button class="ghost" id="showcase-reset" type="button">Сбросить к опубликованным</button><button class="go" id="showcase-export" type="button">Скачать cards.json</button></div>
+<div id="showcase-status" class="note"></div>
+</div>
+</div>
+
+<div class="admin-tab-panel" id="admin-tab-files" role="tabpanel" hidden>
+<div class="blk">
+<h3>ЗАГРУЗКА УЛИК</h3>
+<p>Файлы шифруются в браузере и никуда не отправляются. Результат нужно добавить в конец js/data.js и загрузить файлы на хостинг.</p>
+<div class="f">
+<input type="text" id="ph" placeholder="Фраза-запрос">
+<div id="meter" class="meter"></div>
+<input type="text" id="pw2" placeholder="Пароль на файлы (необязательно)">
+<input type="text" id="hint" placeholder="Подсказка к паролю (необязательно)">
+<input type="file" id="fl" multiple>
+<label class="chk"><input type="checkbox" id="inl"> Встроить в страницу (до 10 МБ). Без галочки файлы кладутся в папку vault/, до 95 МБ.</label>
+<div class="row"><button class="go" id="add" type="button">Зашифровать</button><button class="ghost" id="gen" type="button">Сгенерировать фразу</button></div>
+</div>
+<textarea id="res" readonly rows="4" placeholder="Здесь появится результат"></textarea>
+<div class="row"><button class="ghost" id="copy" type="button">Копировать</button><button class="ghost" id="dlb" type="button">Скачать файлы .bin</button><button class="ghost" id="dl" type="button">Скачать entry.txt</button></div>
+<div id="st" class="note"></div>
+</div>
+</div>
+
+<div class="admin-tab-panel" id="admin-tab-check" role="tabpanel" hidden>
+<div class="blk">
+<h3>ПРОВЕРКА ДЕЛА</h3>
+<p>Есть ли фраза в хранилище и открывается ли она с этим паролем.</p>
+<div class="f"><input type="text" id="cph" placeholder="Фраза"><input type="text" id="cpw" placeholder="Пароль (если нужен)"><button class="ghost" id="chk" type="button">Проверить</button></div>
+<div id="cst" class="note"></div>
+</div>
+</div>
+
+<div class="admin-tab-panel" id="admin-tab-security" role="tabpanel" hidden>
+<div class="blk">
+<h3>СМЕНА КОДА ДОСТУПА</h3>
+<p>Новый пароль нигде не сохраняется. Вы получите строку, которой нужно заменить <code>const AUTH=…</code> в js/auth.js.</p>
+<div class="f"><input type="text" id="np" placeholder="Новый пароль (от 12 символов)"><button class="ghost" id="mk" type="button">Получить строку</button></div>
+<textarea id="nres" readonly rows="3"></textarea>
+<div id="nst" class="note"></div>
+</div>
+</div>
+
+<div class="admin-tab-panel" id="admin-tab-game" role="tabpanel" hidden>
+<div class="blk">
+<h3>ПОЛИГОН: ПРОТОКОЛ ПОБЕГА</h3>
+<p>Пропуск этапов для проверки: каждая кнопка переносит игру на начало выбранного этапа и выставляет очки ровно на его порог. «Следующий этап» — на один вперёд, «Финал» сразу показывает дверь-выход.</p>
+<div class="row"><button class="ghost" id="dino-admin-skip" type="button">Следующий этап →</button><button class="ghost" id="dino-admin-open" type="button">Открыть игру</button><button class="ghost" id="dino-admin-reset" type="button">Сброс</button></div>
+<div class="row"><button class="ghost" type="button" data-dino-stage="0">Этап 1 · 0</button><button class="ghost" type="button" data-dino-stage="1">Этап 2 · 7000</button><button class="ghost" type="button" data-dino-stage="2">Этап 3 · 13000</button><button class="ghost" type="button" data-dino-stage="3">Этап 4 · 17000</button><button class="ghost" type="button" data-dino-stage="4">Финал · 20000</button></div>
+<div id="dino-admin-status" class="note"></div>
+</div>
+</div>
+</section>
+</main>
+<div id="void-screen" role="presentation" aria-hidden="true" hidden><div class="void-shade"></div><img class="void-img" alt=""><div class="void-words" aria-hidden="true"></div></div>
+<button type="button" class="dino-launch" id="dino-launch">▸ ПОЛИГОН: ПОБЕГ</button>
+<div id="dino-game" class="dino-modal" role="dialog" aria-modal="true" aria-label="Игра «Побег от ???»" hidden>
+<div class="dino-panel">
+<div class="dino-top"><span>ПРОТОКОЛ ПОБЕГА · ОБЪЕКТ ???</span><button type="button" class="dino-close" id="dino-close" aria-label="Закрыть игру">×</button></div>
+<div class="dino-rotate">лучше в альбомной ориентации — поверни телефон</div>
+<div class="dino-hud"><span>ОЧКИ: <b id="dino-score">0</b></span><span>РЕКОРД: <b id="dino-best">0</b></span><span>ЭТАП: <b id="dino-stage">1/5</b></span></div>
+<canvas id="dino-canvas" width="960" height="320" tabindex="0" aria-label="Игра: персонаж бежит, прыгает и скользит между препятствиями"></canvas>
+<div class="dino-hint">ПРОБЕЛ / ↑ / ТАП — ПРЫЖОК · ↓ / НИЗ ЭКРАНА — СКОЛЬЖЕНИЕ · ESC — ПРЕРВАТЬ · 5 СЕКТОРОВ ДО 20000, НА ФИНАЛЕ — ВЫХОД</div>
+</div>
+</div>
+<div id="hack-screen" role="presentation" aria-hidden="true" hidden><div class="hack-head"></div><pre class="hack-log"></pre></div>
+<div id="tunnel-screen" role="presentation" aria-hidden="true" hidden><img class="tunnel-gif" alt=""><audio class="tunnel-audio" preload="auto"></audio></div>
+<script src="js/core.js?v=4"></script>
+<script src="js/docs.js?v=4"></script>
+<script src="js/auth.js?v=5"></script>
+<script src="js/data.js?v=4"></script>
+<script src="js/search.js?v=4"></script>
+<script src="js/Ambient.js?v=32"></script>
+<script src="js/showcase.js?v=43"></script>
+<script src="js/admin.js?v=5"></script>
+<script src="js/main.js?v=4"></script>
+<script src="js/embers.js?v=4"></script>
+<script src="js/lightbox.js?v=4"></script>
+<script src="js/dino.js?v=13"></script>
+</body>
+</html>
+
